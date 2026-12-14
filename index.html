@@ -162,6 +162,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
 
 /* ===== 인쇄(PDF 저장)용: Ctrl+P → PDF로 저장 ===== */
 .print-only{display:none}
+.pfb{display:none}
 @page{size:A4 landscape;margin:0}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -185,7 +186,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
  .act{margin-top:12px}
  .btn{padding:8px 16px;font-size:13px}
  .phone{width:250px}
- .hint{font-size:12px}
+ .hint{display:none}
  .bview{height:290px}
  .vid em{font-size:12px}
  .about{display:flex;align-items:center;padding:12mm 18mm}
@@ -195,6 +196,24 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
  .tl b{font-size:15px}.tl span{font-size:13px}
  .jobs{font-size:96px;background:none;color:#ff7a59;-webkit-text-fill-color:#ff7a59}.intro h2{font-size:44px}.lead{font-size:15px;margin-top:14px}.caps{margin-top:16px}
  .idx{margin-top:22px}.idx a{padding:10px 4px;font-size:22px}
+ .screen iframe,.bview iframe{display:none}
+ .pfb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;color:#fff;text-decoration:none;padding:20px}
+ .screen .pfb{background:linear-gradient(160deg,#1fb98f,#2b6fd6)}
+ .kr-pfb{background:linear-gradient(135deg,#1b56db,#0f2f78)}
+ .pfb small{font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.8}
+ .pfb b{font-size:30px;letter-spacing:-.04em;line-height:1.15}
+ .kr-pfb b{font-size:34px}
+ .pfb span{font-size:13px;font-weight:600;opacity:.92}
+ .pfb em{margin-top:14px;font-style:normal;font-size:13px;font-weight:700;background:#fff;color:#111114;padding:8px 16px;border-radius:99px}
+ .kr-pfb em{color:#1b56db}.screen .pfb em{color:#1a8f72}
+ .pfb i{font-style:normal;font-size:11px;opacity:.75;margin-top:4px}
+ .about{align-items:flex-start;padding:10mm 18mm}
+ .about h2{font-size:34px}.about .sb{font-size:13px;margin-top:6px}
+ .ag{margin-top:14px;gap:36px}
+ .tl li{padding:6px 0;gap:10px}
+ .tl time{font-size:11.5px}.tl b{font-size:13.5px}.tl span{font-size:11.5px;margin-top:1px}
+ .tools h3{font-size:12.5px;margin-bottom:6px}.tools div+h3{margin-top:14px}
+ .tools span{font-size:11.5px;padding:4px 10px}
  .purl{margin-top:22px;font-size:15px;font-weight:600;color:#cfcfd6}
  .purl a{color:#fff}
 }
@@ -270,7 +289,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
  <section class="pd sp" id="spettrum">
   <div class="pdg">
    <div class="media">
-    <div class="phone-wrap"><div class="phone"><div class="screen" id="scr"><iframe src="https://mingginew1.github.io/spettrum/" title="SPETTRUM 앱 실제 화면" loading="lazy"></iframe></div></div></div>
+    <div class="phone-wrap"><div class="phone"><div class="screen" id="scr"><iframe src="https://mingginew1.github.io/spettrum/" title="SPETTRUM 앱 실제 화면" loading="lazy"></iframe><a class="pfb" href="https://mingginew1.github.io/spettrum/"><small>PBTI TEST</small><b>SPETTRUM</b><span>우리 아이 성격 유형은?</span><em>앱 직접 해 보기 ↗</em><i>mingginew1.github.io/spettrum</i></a></div></div></div>
     <p class="hint">실제로 작동하는 앱입니다. 화면 안에서 바로 해 보실 수 있습니다.</p>
    </div>
    <div>
@@ -297,7 +316,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
    <div class="media">
     <div class="browser">
      <div class="top"><i></i><i></i><i></i><span>다시, 배우는 대한민국 · 실제 사이트</span></div>
-     <div class="bview" id="bvw"><iframe src="https://voluble-semifreddo-5bf670.netlify.app" title="다시, 배우는 대한민국 랜딩페이지 실제 화면" loading="lazy"></iframe></div>
+     <div class="bview" id="bvw"><iframe src="https://voluble-semifreddo-5bf670.netlify.app" title="다시, 배우는 대한민국 랜딩페이지 실제 화면" loading="lazy"></iframe><a class="pfb kr-pfb" href="https://voluble-semifreddo-5bf670.netlify.app"><small>행정복지센터 디지털 교육 캠페인</small><b>다시, 배우는 대한민국</b><span>키오스크 · 스마트폰 · 디지털 금융 · 보이스피싱 예방</span><em>사이트 직접 보기 ↗</em><i>9개 섹션 랜딩페이지 · 교육 신청 폼 실제 연동</i></a></div>
     </div>
     <div class="vids three">
      <a class="vid" href="https://www.youtube.com/watch?v=NhaEQU91BOU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/NhaEQU91BOU/hqdefault.jpg" alt="다시, 배우는 대한민국 홍보 영상 1편 장면" loading="lazy"><span class="pl"></span><em>영상 1</em></a>
