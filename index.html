@@ -102,7 +102,8 @@ dd b{color:var(--ink)}
 /* 미디어: 휴대폰 화면(실제 앱) */
 .phone-wrap{display:flex;justify-content:center;padding:6px 0}
 .phone{width:min(300px,78vw);aspect-ratio:9/19;border-radius:42px;padding:11px;background:#16161a;box-shadow:0 30px 60px -28px rgba(20,60,90,.6),inset 0 0 0 2px #2a2a30}
-.phone iframe{width:100%;height:100%;border:0;border-radius:32px;background:linear-gradient(160deg,var(--sp),var(--sp2))}
+.screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,var(--sp),var(--sp2))}
+.screen iframe{position:absolute;left:0;top:0;width:400px;border:0;transform-origin:0 0;background:#fff}
 .hint{text-align:center;font-size:13.5px;color:var(--mute);margin:10px 0 0}
 
 /* 미디어: 브라우저 화면(실제 사이트) */
@@ -110,7 +111,8 @@ dd b{color:var(--ink)}
 .browser .top{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#eef1f7;border-bottom:1px solid #d6def0}
 .browser .top i{width:10px;height:10px;border-radius:50%;background:#cfd5e2}
 .browser .top span{margin-left:8px;font-size:12px;color:#6b7590;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.browser iframe{display:block;width:100%;height:400px;border:0}
+.bview{position:relative;height:400px;overflow:hidden;background:#fff}
+.bview iframe{position:absolute;left:0;top:0;width:1280px;border:0;transform-origin:0 0}
 .vids.three{grid-template-columns:repeat(3,1fr)}
 
 /* 걸어온 길 */
@@ -147,7 +149,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
 @media(max-width:860px){
  .pdg,.ag{grid-template-columns:1fr;gap:32px}
  .pd{padding:64px 20px}
- .browser iframe{height:340px}
+ .bview{height:300px}
 }
 @media(max-width:760px){
  .shot img{aspect-ratio:4/5;object-fit:cover;object-position:27% 50%}
@@ -228,7 +230,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
  <section class="pd sp" id="spettrum">
   <div class="pdg">
    <div class="media">
-    <div class="phone-wrap"><div class="phone"><iframe src="https://mingginew1.github.io/spettrum/" title="SPETTRUM 앱 실제 화면" loading="lazy"></iframe></div></div>
+    <div class="phone-wrap"><div class="phone"><div class="screen" id="scr"><iframe src="https://mingginew1.github.io/spettrum/" title="SPETTRUM 앱 실제 화면" loading="lazy"></iframe></div></div></div>
     <p class="hint">실제로 작동하는 앱입니다. 화면 안에서 바로 해 보실 수 있습니다.</p>
    </div>
    <div>
@@ -255,7 +257,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
    <div class="media">
     <div class="browser">
      <div class="top"><i></i><i></i><i></i><span>다시, 배우는 대한민국 · 실제 사이트</span></div>
-     <iframe src="https://voluble-semifreddo-5bf670.netlify.app" title="다시, 배우는 대한민국 랜딩페이지 실제 화면" loading="lazy"></iframe>
+     <div class="bview" id="bvw"><iframe src="https://voluble-semifreddo-5bf670.netlify.app" title="다시, 배우는 대한민국 랜딩페이지 실제 화면" loading="lazy"></iframe></div>
     </div>
     <div class="vids three">
      <a class="vid" href="https://www.youtube.com/watch?v=NhaEQU91BOU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/NhaEQU91BOU/hqdefault.jpg" alt="다시, 배우는 대한민국 홍보 영상 1편 장면" loading="lazy"><span class="pl"></span><em>영상 1</em></a>
@@ -325,6 +327,13 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
 // 장면이 화면에 들어오면 글자가 나타나게
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("on")})},{threshold:.35});
 document.querySelectorAll(".scene").forEach(function(s){io.observe(s)});
+
+// 휴대폰 틀 안의 앱: 실제 휴대폰 폭(400px)으로 띄운 뒤 틀 크기에 맞게 축소
+// 브라우저 틀 안의 사이트: 컴퓨터 화면 폭(1280px)으로 띄운 뒤 축소
+function fit(id,w){var sc=document.getElementById(id);if(!sc)return;var f=sc.querySelector("iframe"),k=sc.clientWidth/w;
+ f.style.transform="scale("+k+")";f.style.height=(sc.clientHeight/k)+"px"}
+function fitAll(){fit("scr",400);fit("bvw",1280)}
+fitAll();window.addEventListener("resize",fitAll);
 
 // 명함: 마우스나 손가락 움직임에 따라 기울기
 var bc=document.getElementById("bc"),st=document.getElementById("st");
