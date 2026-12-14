@@ -159,6 +159,45 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
  .vids.three{grid-template-columns:1fr 1fr}
  .vids.three .vid:first-child{grid-column:1/-1}
 }
+
+/* ===== 인쇄(PDF 저장)용: Ctrl+P → PDF로 저장 ===== */
+.print-only{display:none}
+@page{size:A4 landscape;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-behavior:auto}
+ body{background:#000}
+ .t{opacity:1!important;transform:none!important;transition:none!important}
+ .print-only{display:block}
+ .hero,.bar,footer,.ct .act{display:none!important}
+ .scene,.pd,.about{height:209mm;min-height:0;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid}
+ .scene{padding:12mm 18mm}
+ .shot-scene{padding:0;justify-content:center}
+ .shot img{max-height:209mm;object-fit:contain}
+ .cap{position:absolute;transform:translateY(-50%);max-width:42%}
+ .stage{animation:none}
+ .pd{display:flex;align-items:center;padding:12mm 16mm}
+ .pdg{width:100%;max-width:none;gap:34px;grid-template-columns:1.05fr 1fr}
+ .pd h2{font-size:42px}
+ .sb{font-size:15px;margin-bottom:10px}
+ .tags{margin-bottom:12px}
+ dt,dd{padding:7px 0;font-size:12.5px;line-height:1.5}
+ .act{margin-top:12px}
+ .btn{padding:8px 16px;font-size:13px}
+ .phone{width:250px}
+ .hint{font-size:12px}
+ .bview{height:290px}
+ .vid em{font-size:12px}
+ .about{display:flex;align-items:center;padding:12mm 18mm}
+ .about-in{width:100%;max-width:none}
+ .ag{margin-top:22px;gap:40px}
+ .tl li{padding:10px 0}
+ .tl b{font-size:15px}.tl span{font-size:13px}
+ .jobs{font-size:96px;background:none;color:#ff7a59;-webkit-text-fill-color:#ff7a59}.intro h2{font-size:44px}.lead{font-size:15px;margin-top:14px}.caps{margin-top:16px}
+ .idx{margin-top:22px}.idx a{padding:10px 4px;font-size:22px}
+ .purl{margin-top:22px;font-size:15px;font-weight:600;color:#cfcfd6}
+ .purl a{color:#fff}
+}
 @media(prefers-reduced-motion:reduce){
  .t{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}.stage{animation:none}
 }
@@ -191,6 +230,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
   <li><a href="#spettrum">SPETTRUM<small>웹앱 · 홍보 릴스</small></a></li>
   <li><a href="#korea">다시, 배우는 대한민국<small>공익 캠페인 · 랜딩페이지</small></a></li>
  </ul>
+ <p class="print-only purl">웹 포트폴리오 · <a href="https://mingginew1.github.io/portfolio/">mingginew1.github.io/portfolio</a> &nbsp;|&nbsp; 영상·앱·사이트는 각 화면을 누르면 열립니다.</p>
 </section>
 
 <!-- 4. 작업물 -->
@@ -319,6 +359,7 @@ footer{background:#000;color:#5f5f68;text-align:center;font-size:13px;padding:0 
    <a href="mailto:kingmiki95@naver.com">kingmiki95@naver.com</a>
   </div>
  </div>
+ <p class="print-only purl">kingmiki95@naver.com &nbsp;|&nbsp; <a href="https://mingginew1.github.io/portfolio/">mingginew1.github.io/portfolio</a></p>
  <div class="act t t3"><a class="btn" href="mailto:kingmiki95@naver.com?subject=%5B%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%5D%20%EA%B9%80%EB%AF%BC%EA%B8%B0%EB%8B%98%EA%BB%98">메일 보내기</a></div>
 </section>
 <footer>© 2026 김민기. 모든 작업물은 개인 프로젝트이며, OZENTRA는 가상의 브랜드입니다.</footer>
@@ -334,6 +375,8 @@ function fit(id,w){var sc=document.getElementById(id);if(!sc)return;var f=sc.que
  f.style.transform="scale("+k+")";f.style.height=(sc.clientHeight/k)+"px"}
 function fitAll(){fit("scr",400);fit("bvw",1280)}
 fitAll();window.addEventListener("resize",fitAll);
+window.addEventListener("beforeprint",fitAll);window.addEventListener("afterprint",fitAll);
+if(window.matchMedia)window.matchMedia("print").addEventListener("change",fitAll);
 
 // 명함: 마우스나 손가락 움직임에 따라 기울기
 var bc=document.getElementById("bc"),st=document.getElementById("st");
